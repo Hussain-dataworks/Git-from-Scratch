@@ -1,0 +1,20 @@
+#Visual Studio
+.vs/
+
+# Cmake generated files
+out/
+build/
+cmake-build-*/
+
+#compiled files
+
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+
+#user specific files 
+
+*.user
+*.suo
