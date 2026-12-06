@@ -10,3 +10,17 @@ project(GitFromScratch
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(BlobTests 
+	tests/unit/BlobTests.cpp
+	src/core/models/Blob.cpp
+ "src/core/models/Tree.h" "src/core/models/Tree.cpp")
+
+
+target_include_directories(BlobTests PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+enable_testing()
+
+add_test(NAME BlobTests COMMAND BlobTests)
