@@ -13,14 +13,24 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(BlobTests 
 	tests/unit/BlobTests.cpp
-	src/core/models/Blob.cpp
- "src/core/models/Tree.h" "src/core/models/Tree.cpp")
+	src/core/models/Blob.cpp)
 
 
 target_include_directories(BlobTests PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+add_executable(TreeTests 
+	tests/unit/TreeTests.cpp
+	src/core/models/Tree.cpp
+)
+
+target_include_directories(TreeTests PRIVATE 
+	${CMAKE_CURRENT_SOURCE_DIR}/src 
+)
+
+
 enable_testing()
 
 add_test(NAME BlobTests COMMAND BlobTests)
+add_test(NAME Treetests COMMAND Treetests)
