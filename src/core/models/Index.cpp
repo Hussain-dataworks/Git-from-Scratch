@@ -23,7 +23,7 @@ void Index::removeEntry(std::string name)
 	}
 	else
 	{
-		std::cout << "Entry not found";
+		std::cout << "Entry not found\n";
 	}
 }
 
@@ -48,7 +48,7 @@ void Index::updateEntry(std::string name, parameter type, std::string newdata)
 	}
 	else
 	{
-		std::cout << "Entry not found";
+		std::cout << "Entry not found\n";
 	}
 }
 
@@ -57,7 +57,7 @@ const std::vector<TreeEntry>& Index::getEntries() const
 	return snapshot;
 }
 
-std::size_t Index::size()
+std::size_t Index::size() const
 {
 	return snapshot.size();
 }

@@ -2,8 +2,8 @@
 #include"Tree.h"
 enum class parameter
 {
-	Name,
-	ObjectId
+	name,
+	objectId
 };
 
 class Index
@@ -13,13 +13,13 @@ private:
 
 public:
 
-	void addEntry();
+	void addEntry(std::string name, ObjectType objectType, std::string objectId);
 
-	void removeEntry();
+	void removeEntry(std::string name);
 
-	void updateEntry();
+	void updateEntry(std::string name, parameter type, std::string newdata);
 
 	const std::vector<TreeEntry>& getEntries() const;
 
-	std::size_t size();
+	std::size_t size() const;
 };

@@ -39,8 +39,19 @@ target_include_directories(CommitTests PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+add_executable(IndexTests
+tests/unit/IndexTests.cpp 
+src/core/models/Index.cpp
+)
+
+target_include_directories(IndexTests PRIVATE
+	${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+
 enable_testing()
 
 add_test(NAME BlobTests COMMAND BlobTests)
 add_test(NAME Treetests COMMAND Treetests)
 add_test(NAME CommitTests COMMAND CommitTests)
+add_test(NAME IndexTests COMMAND IndexTests)
