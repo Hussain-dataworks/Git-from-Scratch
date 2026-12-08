@@ -32,7 +32,7 @@ target_include_directories(TreeTests PRIVATE
 
 add_executable(CommitTests 
 	tests/unit/CommitTests.cpp
-	src/core/models/commit.cpp
+	src/core/models/Commit.cpp
 )
 
 target_include_directories(CommitTests PRIVATE
@@ -60,7 +60,7 @@ ${CMAKE_CURRENT_SOURCE_DIR}/src
 enable_testing()
 
 add_test(NAME BlobTests COMMAND BlobTests)
-add_test(NAME Treetests COMMAND Treetests)
+add_test(NAME TreeTests COMMAND TreeTests)
 add_test(NAME CommitTests COMMAND CommitTests)
 add_test(NAME IndexTests COMMAND IndexTests)
-add_test(NAME SnapshotTetst COMMAND SnapshotTests)
+add_test(NAME SnapshotTests COMMAND SnapshotTests)

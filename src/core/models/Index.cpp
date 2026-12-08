@@ -1,63 +1,46 @@
 #include"Index.h"
 #include<string>
-#include<iostream>
 
+using namespace std;
 
-void Index::addEntry(std::string name, ObjectType objectType, std::string objectId)
+void Index::addEntry(string path, string objectId)
 {
-	TreeEntry T1{ name, objectType, objectId };
-	snapshot.push_back(T1);
+	entries.insert_or_assign(path,objectId);
 }
 
-void Index::removeEntry(std::string name)
+bool Index::removeEntry(string path)
 {
-	std::size_t i = 0;
+	if (entries.erase(path))
+		return true;
+	else
+		return false;
+}
 
-	while (i<snapshot.size() && snapshot[i].name != name)
+ const string* Index::findEntry(string path) const
+{
+
+	auto entry = entries.find(path);
+	if (entry != entries.end())
 	{
-		i++;
-	}
-	if( i<snapshot.size())
-	{
-		snapshot.erase(snapshot.begin() + i);
+		return  &entry->second ;
 	}
 	else
 	{
-		std::cout << "Entry not found\n";
+		return nullptr;
 	}
 }
 
-void Index::updateEntry(std::string name, parameter type, std::string newdata)
+size_t Index::size() const
 {
-	std::size_t i = 0;
-
-	while (i < snapshot.size() && snapshot[i].name != name)
-	{
-		i++;
-	}
-	if (i < snapshot.size())
-	{
-		if (type == parameter::name)
-		{
-			snapshot[i].name = newdata;
-		}
-		else
-		{
-			snapshot[i].objectId = newdata;
-		}
-	}
-	else
-	{
-		std::cout << "Entry not found\n";
-	}
+	return entries.size();
 }
 
-const std::vector<TreeEntry>& Index::getEntries() const
+bool Index::empty() const
 {
-	return snapshot;
+	return entries.empty() ;
 }
 
-std::size_t Index::size() const
+void Index::clear()
 {
-	return snapshot.size();
+	entries.clear();
 }

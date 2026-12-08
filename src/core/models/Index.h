@@ -1,25 +1,29 @@
-#include<vector>
-#include"Tree.h"
-enum class parameter
-{
-	name,
-	objectId
-};
+#pragma once
+#include<unordered_map>
+#include<cstdint>
+#include<string>
+
+using namespace std;
+
 
 class Index
 {
 private:
-	std::vector<TreeEntry> snapshot;
+
+	std::unordered_map<string, string> entries;
 
 public:
 
-	void addEntry(std::string name, ObjectType objectType, std::string objectId);
+	void addEntry(string path, string objectId);
 
-	void removeEntry(std::string name);
+	bool removeEntry(string path);
 
-	void updateEntry(std::string name, parameter type, std::string newdata);
+	const string* findEntry(string path) const;
 
-	const std::vector<TreeEntry>& getEntries() const;
+	size_t size() const;
 
-	std::size_t size() const;
+	bool empty() const;
+
+	void clear();
+	
 };
