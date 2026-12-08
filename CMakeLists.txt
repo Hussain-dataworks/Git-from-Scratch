@@ -48,6 +48,14 @@ target_include_directories(IndexTests PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+add_executable(SnapshotTests
+tests/unit/SnapshotTests.cpp 
+src/core/models/Snapshot.cpp 
+)
+
+target_include_directories(SnapshotTests PRIVATE 
+${CMAKE_CURRENT_SOURCE_DIR}/src
+)
 
 enable_testing()
 
@@ -55,3 +63,4 @@ add_test(NAME BlobTests COMMAND BlobTests)
 add_test(NAME Treetests COMMAND Treetests)
 add_test(NAME CommitTests COMMAND CommitTests)
 add_test(NAME IndexTests COMMAND IndexTests)
+add_test(NAME SnapshotTetst COMMAND SnapshotTests)
