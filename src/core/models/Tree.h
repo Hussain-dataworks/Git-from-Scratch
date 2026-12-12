@@ -1,28 +1,48 @@
-#include<vector>
-#include<string>
+
+#pragma once
+
+#include <map>
+#include <string>
+#include <cstddef>
+
 enum class ObjectType
 {
-	Blob,
-	Tree
+    Blob,
+    Tree
+};
+
+enum class FileMode
+{
+    Executable,
+    NonExecutable
 };
 
 struct TreeEntry
 {
-	std::string name;
-	ObjectType type;
-	std::string objectId;
+    ObjectType type;
+    std::string objectId;
+    FileMode fileMode;
 };
 
 class Tree
 {
 private:
-	std::vector<TreeEntry> entries;
+
+    std::map<std::string, TreeEntry> entries;
 
 public:
 
-	void add(const std::string& inputName, ObjectType inputType, const std::string& inputObjectId);
+    bool add(const std::string& inputName,
+        ObjectType inputType,
+        const std::string& inputObjectId,
+        FileMode fileMode);
 
-	int size() const;
+    const TreeEntry* findEntryByName(const std::string& name) const;
 
-	const std::vector<TreeEntry>& getEntries();
+    std::size_t size() const;
+
+    bool empty() const;
+
+
+    const std::map<std::string, TreeEntry>& getEntries() const;
 };

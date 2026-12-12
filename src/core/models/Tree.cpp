@@ -1,20 +1,52 @@
-#include"Tree.h"
 
-void Tree::add(const std::string& inputName, ObjectType inputType, const std::string& inputObjectId)
+#include "Tree.h"
+
+bool Tree::add(const std::string& inputName,
+    ObjectType inputType,
+    const std::string& inputObjectId,
+    FileMode fileMode)
 {
-	TreeEntry entry{ inputName, inputType, inputObjectId };
 
-	entries.push_back(entry);
+    if (inputType == ObjectType::Tree)
+    {
+        fileMode = FileMode::NonExecutable;
+    }
 
+    TreeEntry entry{ inputType, inputObjectId, fileMode };
+
+    auto result = entries.emplace(inputName, entry);
+
+    return result.second;
 }
 
 
-int Tree::size() const
+const TreeEntry* Tree::findEntryByName(const std::string& name) const
 {
-	return entries.size();
+    auto entry = entries.find(name);
+
+    if (entry != entries.end())
+    {
+        return &entry->second;
+    }
+
+    return nullptr;
 }
 
-const std::vector<TreeEntry>& Tree::getEntries()
+
+
+std::size_t Tree::size() const
 {
-	return entries;
+    return entries.size();
+}
+
+
+bool Tree::empty() const
+{
+    return entries.empty();
+}
+
+
+const std::map<std::string, TreeEntry>& Tree::getEntries() const
+{
+    return entries;
 }
